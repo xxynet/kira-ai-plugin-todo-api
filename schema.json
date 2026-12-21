@@ -2,59 +2,59 @@
     "info": {
         "type": "info",
         "name": "NOTICE",
-        "description": "This plugin needs a [todo-api](https://github.com/xxynet/todo-api) instance deployed.",
+        "hint": "Connect to a running [todo-api](https://github.com/xxynet/todo-api) instance. We recommend using an access key. If provided, the key is used exclusively, even if verification fails. To sign in with a username and password, leave the key blank.",
         "locales": {
             "zh": {
                 "name": "注意",
-                "description": "此插件需要部署 [todo-api](https://github.com/xxynet/todo-api) 实例。"
+                "hint": "请连接已部署的 [todo-api](https://github.com/xxynet/todo-api) 实例。推荐使用访问密钥。填写密钥后，插件会忽略用户名和密码，即使密钥验证失败也不会切换登录方式。如需使用用户名和密码登录，请将密钥留空。"
             }
         }
     },
     "server_url": {
         "type": "string",
         "name": "Server URL",
-        "description": "The URL of the todo-api server.",
+        "hint": "The URL of the todo-api server.",
         "default": "http://localhost:5236",
         "locales": {
             "zh": {
                 "name": "服务器 URL",
-                "description": "todo-api 服务器的 URL。"
+                "hint": "todo-api 服务器的 URL。"
             }
         }
     },
     "access_key": {
         "type": "sensitive",
         "name": "Access Key",
-        "description": "Create a key in your TODO profile. When set, only this key is used. Leave blank for username/password login.",
+        "hint": "Create a key in your TODO profile and grant it the permissions this plugin needs.",
         "default": "",
         "locales": {
             "zh": {
                 "name": "访问密钥",
-                "description": "在待办个人中心创建。填写后仅使用此密钥，留空则使用用户名和密码登录。"
+                "hint": "在待办的个人中心创建密钥，并授予插件所需的权限。"
             }
         }
     },
     "username": {
         "type": "string",
         "name": "Username",
-        "description": "Username for login when Access Key is blank.",
+        "hint": "Username for login when Access Key is blank.",
         "default": "",
         "locales": {
             "zh": {
                 "name": "用户名",
-                "description": "仅在访问密钥留空时使用的用户名。"
+                "hint": "仅在访问密钥留空时使用的用户名。"
             }
         }
     },
     "password": {
         "type": "sensitive",
         "name": "Password",
-        "description": "Password for login when Access Key is blank.",
+        "hint": "Password for login when Access Key is blank.",
         "default": "",
         "locales": {
             "zh": {
                 "name": "密码",
-                "description": "仅在访问密钥留空时使用的密码。"
+                "hint": "仅在访问密钥留空时使用的密码。"
             }
         }
     }
