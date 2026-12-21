@@ -22,27 +22,39 @@
             }
         }
     },
+    "access_key": {
+        "type": "sensitive",
+        "name": "Access Key",
+        "description": "Create a key in your TODO profile. When set, only this key is used. Leave blank for username/password login.",
+        "default": "",
+        "locales": {
+            "zh": {
+                "name": "访问密钥",
+                "description": "在待办个人中心创建。填写后仅使用此密钥，留空则使用用户名和密码登录。"
+            }
+        }
+    },
     "username": {
         "type": "string",
         "name": "Username",
-        "description": "The username for authentication.",
+        "description": "Username for login when Access Key is blank.",
         "default": "",
         "locales": {
             "zh": {
                 "name": "用户名",
-                "description": "用于身份验证的用户名。"
+                "description": "仅在访问密钥留空时使用的用户名。"
             }
         }
     },
     "password": {
         "type": "sensitive",
         "name": "Password",
-        "description": "The password for authentication.",
+        "description": "Password for login when Access Key is blank.",
         "default": "",
         "locales": {
             "zh": {
                 "name": "密码",
-                "description": "用于身份验证的密码。"
+                "description": "仅在访问密钥留空时使用的密码。"
             }
         }
     }
