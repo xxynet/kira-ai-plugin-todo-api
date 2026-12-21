@@ -11,7 +11,7 @@ TODOS = "/api/v1/todos"
 BATCH = TODOS + "/batch"
 WHO = "/api/v1/auth/whoami"
 ROUTES = re.compile(
-    r"/api/v1/(?:todos(?:/[0-9]+|/batch)?|categories(?:/[0-9]+(?:/permissions(?:/[A-Za-z0-9_-]+)?)?)?|todo-history|auth/whoami)"
+    r"/api/v1/(?:todos(?:/[0-9]+|/batch)?|categories(?:/[0-9]+(?:/permissions(?:/(?!\.{1,2}$)[A-Za-z0-9_.-]+)?)?)?|todo-history|auth/whoami)"
 )
 
 

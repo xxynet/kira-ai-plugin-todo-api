@@ -187,6 +187,24 @@ class TodoPluginTests(IsolatedAsyncioTestCase):
         )
         self.assertEqual(json.loads(writes[-1].content)["user_id"], "person")
 
+    async def test_dotted_permission_user_ids(self):
+        plugin = await self.start(lambda req: httpx.Response(200, json={}))
+        prefix = "/api/v1/categories/2/permissions/"
+        for method in ("PUT", "DELETE"):
+            endpoint = prefix + "alice.smith"
+            result = await plugin.todo_api_request(method=method, endpoint=endpoint)
+            self.assertEqual(result["status"], "success")
+            self.assertEqual(self.requests[-1].method, method)
+            self.assertEqual(self.requests[-1].url.path, endpoint)
+
+        before = len(self.requests)
+        for user_id in (".", "..", "%2e%2e", "../alice.smith"):
+            result = await plugin.todo_api_request(
+                method="DELETE", endpoint=prefix + user_id
+            )
+            self.assertEqual(result["code"], "unsupported_request")
+        self.assertEqual(len(self.requests), before)
+
     async def test_restricted_paths(self):
         plugin = await self.start(lambda req: httpx.Response(200))
         for path in (
